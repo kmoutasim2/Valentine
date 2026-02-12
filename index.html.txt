@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        margin-right: 20px;
+    }
+
+    #no {
+        background: #ccc;
+        color: black;
+        position: absolute;
+    }
+
+    .emoji {
+        position: absolute;
+        font-size: 32px;
+        animation: floatUp 3s ease-out forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0) scale(1); opacity: 1; }
+        to { transform: translateY(-250px) scale(1.6); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes">YES 💘</button>
+    <button id="no">NO 😅</button>
+</div>
+
+<!-- Romantic music (plays on YES) -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Your voice when NO is clicked -->
+<audio id="noAudio">
+    <source src="hey-guddu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const music = document.getElementById("music");
+    const noAudio = document.getElementById("noAudio");
+
+    // NO button runs away
+    function moveNoButton() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    // If she ACTUALLY clicks NO 😈
+    noBtn.addEventListener("click", () => {
+        noAudio.currentTime = 0;
+        noAudio.play();
+    });
+
+    // YES button magic 💕
+    yesBtn.addEventListener("click", () => {
+        music.play();
+
+        confetti({
+            particleCount: 220,
+            spread: 140,
+            origin: { y: 0.6 }
+        });
+
+        const emojis = ["💖","💕","😍","❤️","💘","🥰"];
+        for (let i = 0; i < 35; i++) {
+            const e = document.createElement("div");
+            e.className = "emoji";
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * window.innerWidth + "px";
+            e.style.top = Math.random() * window.innerHeight + "px";
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 3000);
+        }
+
+        setTimeout(() => {
+            document.body.innerHTML = `
+                <div style="
+                    height:100vh;
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    background:#ff4d6d;
+                    color:white;
+                    font-size:40px;
+                    text-align:center;
+                ">
+                    Yayyy! 💕<br>
+                    You’re were already mine Guddu! 😌
+                </div>
+            `;
+        }, 1300);
+    });
+</script>
+
+</body>
+</html>
